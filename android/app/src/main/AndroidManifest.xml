@@ -1,0 +1,118 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Broad on-device document discovery requires all-files access on Android 11+;
+         scoped storage READ_MEDIA_* only covers media, not documents/CAD drawings. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <!-- Fallback for Android 10 and below. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- Needed ONLY for the bundled offline CAD viewer WebView talking to our
+         in-process loopback server (127.0.0.1). No remote host is contacted. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="No Ad Office V2"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+            <!-- Support "Open with No Ad Office V2" from WeChat, QQ, File Managers, etc. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="application/pdf"/>
+                <data android:mimeType="application/msword"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+                <data android:mimeType="application/vnd.ms-excel"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+                <data android:mimeType="application/vnd.ms-powerpoint"/>
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+                <data android:mimeType="text/csv"/>
+                <data android:mimeType="text/comma-separated-values"/>
+                <data android:mimeType="application/csv"/>
+                <data android:mimeType="image/vnd.dwg"/>
+                <data android:mimeType="image/vnd.dxf"/>
+                <data android:mimeType="application/acad"/>
+                <data android:mimeType="application/dxf"/>
+                <data android:mimeType="application/dwg"/>
+            </intent-filter>
+
+            <!-- Fallback for apps (e.g. chat apps) that share Office/CAD files as octet-stream -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="content" android:host="*" android:mimeType="application/octet-stream"/>
+                <data android:scheme="file" android:host="*" android:mimeType="*/*"/>
+                <data android:pathPattern=".*\\.pdf"/>
+                <data android:pathPattern=".*\\.PDF"/>
+                <data android:pathPattern=".*\\.doc"/>
+                <data android:pathPattern=".*\\.DOC"/>
+                <data android:pathPattern=".*\\.docx"/>
+                <data android:pathPattern=".*\\.DOCX"/>
+                <data android:pathPattern=".*\\.xls"/>
+                <data android:pathPattern=".*\\.XLS"/>
+                <data android:pathPattern=".*\\.xlsx"/>
+                <data android:pathPattern=".*\\.XLSX"/>
+                <data android:pathPattern=".*\\.ppt"/>
+                <data android:pathPattern=".*\\.PPT"/>
+                <data android:pathPattern=".*\\.pptx"/>
+                <data android:pathPattern=".*\\.PPTX"/>
+                <data android:pathPattern=".*\\.csv"/>
+                <data android:pathPattern=".*\\.CSV"/>
+                <data android:pathPattern=".*\\.dwg"/>
+                <data android:pathPattern=".*\\.DWG"/>
+                <data android:pathPattern=".*\\.dxf"/>
+                <data android:pathPattern=".*\\.DXF"/>
+                <data android:pathPattern=".*\\.dwt"/>
+                <data android:pathPattern=".*\\.DWT"/>
+                <data android:pathPattern=".*\\.dws"/>
+                <data android:pathPattern=".*\\.DWS"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Allows enumerating installed external CAD/document viewers on Android 11+. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:mimeType="*/*"/>
+        </intent>
+    </queries>
+</manifest>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The in-app CAD viewer runs inside a WebView that talks to a loopback HTTP
+  server owned by this app (see CadAssetServer). Android 9+ blocks cleartext
+  HTTP by default, which would make the WebView fail with
+  ERR_CLEARTEXT_NOT_PERMITTED, so 127.0.0.1 is explicitly allowed.
+
+  Everything else stays on the platform default: cleartext traffic to any real
+  network destination remains blocked, and the app never makes remote requests.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,37 @@
+name: no_ad_office
+description: "An offline, ad-free mobile document viewer for PDF, Word, Excel, PowerPoint, CSV and CAD files."
+publish_to: 'none'
+
+version: 1.2.2+5
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Ultra-lean dependency set:
+  # - Removed unused `cupertino_icons`
+  # - Replaced `path_provider` (+ jni/jni_flutter native libs), `permission_handler`,
+  #   `shared_preferences` (+ AndroidX DataStore), `file_picker`, and `csv` with
+  #   our built-in Android native bridge (`MainActivity.kt`) + pure Dart parsers.
+  path: ^1.9.1
+  archive: ^3.6.1
+  xml: ^6.5.0
+  # Pinned to 2.9.2 (uses Android built-in PdfRenderer; 2.11+ pulls JNI bindings).
+  pdfx: 2.9.2
+  # Hosts the bundled offline CAD viewer (gzipped LibreDWG WASM + Canvas2D).
+  webview_flutter: ^4.13.0
+  webview_flutter_android: ^4.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/cad_viewer/
+    - assets/cad_viewer/a/

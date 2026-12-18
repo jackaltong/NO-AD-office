@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Roots that FileProvider may expose as content:// URIs.
+
+  IMPORTANT: `<files-path>` maps to Context.getFilesDir()
+  (/data/user/0/<pkg>/files) — it does NOT cover
+  /data/user/0/<pkg>/app_flutter, which is what Flutter's
+  getApplicationDocumentsDirectory() returns. Sharing a document straight out
+  of app_flutter therefore failed with:
+
+      java.lang.IllegalArgumentException: Failed to find configured root
+      that contains /data/data/<pkg>/app_flutter/opened_documents/<file>
+
+  MainActivity.openExternalViewer() now copies the document into
+  cacheDir/shared before handing it out, which the `shared_outbox` entry below
+  covers. `flutter_documents` is kept as a belt-and-braces mapping of the
+  app_flutter tree for any other code path that needs to expose it directly.
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- cacheDir/shared — the outbox used by "open with another app". -->
+    <cache-path name="shared_outbox" path="shared/" />
+
+    <!-- Flutter's getApplicationDocumentsDirectory() lives next to files/. -->
+    <files-path name="flutter_documents" path="../app_flutter/" />
+
+    <files-path name="files" path="." />
+    <cache-path name="cache" path="." />
+    <external-files-path name="external_files" path="." />
+    <external-cache-path name="external_cache" path="." />
+</paths>
